@@ -69,14 +69,14 @@ function BuyMeACoffee() {
   )
 }
 
-// The chat view's real shortcut row, verbatim from main_lvgl.cpp
+// The chat view's real shortcut row, verbatim from src/ui/29_chat_view.inc
 // (`s_chatShortcutText`). Split so the bracketed key can take the accent color.
 const KEY_LEGEND = [
   { key: 'C', before: '(', after: ')FG' },
   { key: 'h', before: 'C(', after: ')an' },
   { key: 'D', before: '(', after: ')M' },
   { key: 'N', before: '(', after: ')odes' },
-  { key: 'L', before: '(', after: ')ive' },
+  { key: 'l', before: 'Too(', after: ')s' },
   { key: 'A', before: '(', after: ')ct' },
 ]
 
@@ -97,7 +97,7 @@ export default function Footer({ mark, repo, keys = false }) {
         <p className="footer-links">
           <a href={`https://github.com/${repo}`} target="_blank" rel="noreferrer">Source</a>
           <a href={`https://github.com/${repo}/releases`} target="_blank" rel="noreferrer">Releases</a>
-          <a href={`https://github.com/${repo}/blob/main/LICENSE.md`} target="_blank" rel="noreferrer">License</a>
+          <a href={`https://github.com/${repo}/blob/main/LICENSE`} target="_blank" rel="noreferrer">License</a>
         </p>
         <BuyMeACoffee />
       </div>

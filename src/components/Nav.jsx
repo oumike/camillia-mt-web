@@ -34,7 +34,7 @@ const REPOS = {
 function externalLinks(repo) {
   return [
     { label: 'Releases', href: `https://github.com/${repo}/releases` },
-    { label: 'License',  href: `https://github.com/${repo}/blob/main/LICENSE.md` },
+    { label: 'License',  href: `https://github.com/${repo}/blob/main/LICENSE` },
     { label: 'GitHub',   href: `https://github.com/${repo}` },
   ]
 }

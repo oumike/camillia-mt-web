@@ -20,6 +20,10 @@ const FEATURES = [
     body: 'A filterable live RX/TX feed, neighbor discovery, beacons, current local weather, and an MQTT monitor that shows which channels a broker is carrying.',
   },
   {
+    title: 'MECP emergency codes',
+    body: 'MECP messages are decoded into readable, localized text, with a composer and a repeating distress beacon.',
+  },
+  {
     title: 'Remote admin and VNC',
     body: 'Read and change the config of another Meshtastic node from a terminal, once it trusts your key. Browser VNC mirrors the device screen in a web page and sends taps and keys back.',
   },

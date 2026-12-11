@@ -144,14 +144,15 @@ plain **Flash** never asks about customization. It can set:
 - the answers on-device setup asks for: long and short name, region, role and
   Wi-Fi. Names left blank are made from the node ID ("Camillia 1a2b" /
   "1a2b"), so one set of choices suits any number of devices. The Wi-Fi
-  password is never stored in the browser.
+  password is never stored in the browser;
+- the community's public MQTT broker, which also switches MQTT on.
 
 **Start from** fills these in from a community setup: about 40 meshes in the
 US, the Americas and Asia-Pacific, and Europe, with their published radio
 preset, frequency slot, region and channel keys. ChiMesh and MichMesh also
 bring the community's logo (rendered from its own SVG into `public/logos/`).
 Each profile lists the settings it recommends that the flasher cannot set yet,
-such as MQTT servers and the hop limit. Meshes on a frequency that is not a
+such as the hop limit. Meshes on a frequency that is not a
 slot (MeshOregon, YYCMesh, Spain) are not listed.
 
 **Frequency slot** pins the preset to a slot, numbered as in the Meshtastic
@@ -244,14 +245,16 @@ images, so old tags remain as rollback targets.
 
 ## How the theme port works
 
-The firmware's theme system lives in
-[`camillia-mt/src/main_lvgl.cpp`](https://github.com/oumike/camillia-mt/blob/main/src/main_lvgl.cpp)
-— a table of four anchor `rgb565` values per theme/mode, expanded into a full
-palette at runtime by `applyUiThemePalette()`. [`src/themes.js`](src/themes.js)
+The firmware's theme system is a table of four anchor `rgb565` values per
+theme/mode in
+[`camillia-mt/src/ui_theme_presets.h`](https://github.com/oumike/camillia-mt/blob/main/src/ui_theme_presets.h),
+expanded into a full palette at runtime by `applyUiThemePalette()` in
+[`src/ui/02_theme_alerts.inc`](https://github.com/oumike/camillia-mt/blob/main/src/ui/02_theme_alerts.inc). [`src/themes.js`](src/themes.js)
 ports both the anchor table and the derivation logic to JavaScript, so the
 browser shows the same colors the device draws.
 
-The favicon is a faithful SVG port of `drawCamelliaMark()` from the same file
+The favicon is a faithful SVG port of `drawCamelliaMark()` from
+[`src/ui/25_webcfg_time_touch.inc`](https://github.com/oumike/camillia-mt/blob/main/src/ui/25_webcfg_time_touch.inc)
 (petal counts, orbit radii, and colors all preserved).
 
 ## Layout
