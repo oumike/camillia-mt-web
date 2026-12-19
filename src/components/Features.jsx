@@ -4,6 +4,10 @@ const FEATURES = [
     body: 'Name and key each channel separately, give each its own hop limit, and switch between them without losing your place. Unread counts stay per channel. Stock Meshtastic nodes still interoperate, and the ESP32 Cardputer keeps eight.',
   },
   {
+    title: 'Global chat',
+    body: 'An internet-only channel shared by every Camillia node, wherever it is. It sits at the top of the channel list, travels over Wi-Fi with a key only Camillia holds, and never touches LoRa. New arrivals show a “has joined the chat” line. Global is on by default: from its Actions screen you can Mute it, turn join messages off, or Disable it, and turn it back on in Config › Channels & Security › Global Channel or in Web Config.',
+  },
+  {
     title: 'Browser setup',
     body: 'The device hosts a Wi-Fi access point and a config page, or serves it on your own network. Set node identity, region, and channel keys from a phone or laptop — no cable, no app.',
   },
