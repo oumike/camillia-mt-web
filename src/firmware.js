@@ -72,6 +72,16 @@ export const CS_FIRMWARE = {
   fallbackVersion: null,
 }
 
+// camillia-mc's release.sh: camillia-mc-<env>-<tag>.bin, the merged factory
+// image at 0x0, with the env name as the slug.
+export const MC_FIRMWARE = {
+  name: 'Camillia for MeshCore',
+  repo: 'oumike/camillia-mc',
+  proxyBase: withBase('/mc-firmware'),
+  assetName: (env, version) => `camillia-mc-${env}-${version}.bin`,
+  fallbackVersion: null,
+}
+
 export function firmwareUrl(product, env, version) {
   return `${product.proxyBase}/${version}/${product.assetName(env, version)}`
 }

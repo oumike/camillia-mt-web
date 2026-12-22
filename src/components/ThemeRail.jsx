@@ -18,16 +18,14 @@ function ThemeChip({ palette }) {
   )
 }
 
-export default function ThemeRail({ theme, mode, modeLocked, onModeChange, onThemeChange }) {
+const MT_INTRO = 'Each palette is computed from the same four anchor colors the firmware stores, run through the same blend it does at boot. Pick one and this page and your device show you the identical thing.'
+
+export default function ThemeRail({ theme, mode, modeLocked, onModeChange, onThemeChange, intro = MT_INTRO }) {
   return (
     <section id="themes" className="band">
       <div className="container">
         <h2>Themes</h2>
-        <p className="measure">
-          Each palette is computed from the same four anchor colors the firmware
-          stores, run through the same blend it does at boot. Pick one and this
-          page and your device show you the identical thing.
-        </p>
+        <p className="measure">{intro}</p>
 
         <div className="rail-head">
           <ModeToggle mode={mode} locked={modeLocked} onChange={onModeChange} />

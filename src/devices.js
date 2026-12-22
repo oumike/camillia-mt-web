@@ -280,3 +280,14 @@ export const CS_DEVICES = [
     desc: 'LR2021 LoRa. The status pages on the 4.1″ AMOLED touch screen; WiFi through its ESP32-C6.',
   },
 ]
+
+// camillia-mc's RELEASE_ENVS. `env` is the release asset slug too.
+export const MC_DEVICES = [
+  {
+    ...mtInfo('tdeck'),
+    env: 'tdeck',
+    name: 'LilyGo T-Deck Plus',
+    chip: 'ESP32-S3',
+    desc: 'SX1262 LoRa, 2.8″ 320×240 touch display, QWERTY keyboard, trackball, GPS, microSD.',
+  },
+]

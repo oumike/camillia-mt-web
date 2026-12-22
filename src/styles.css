@@ -239,7 +239,8 @@ section[id]:focus { outline: none; }
   align-items: center;
   gap: 14px;
   height: var(--nav-h);
-  max-width: var(--container);
+  /* Wider than the page: three brands, the sections and the links need it. */
+  max-width: 1320px;
   margin: 0 auto;
   padding: 0 var(--gutter-r) 0 var(--gutter-l);
 }
@@ -256,7 +257,7 @@ section[id]:focus { outline: none; }
 }
 .brand-mark { flex: none; width: 26px; height: 26px; border-radius: 6px; margin-right: -4px; }
 .brand-dim { color: var(--text-dim); font-weight: 400; }
-.brands { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.brands { display: flex; flex: none; align-items: center; gap: 16px; white-space: nowrap; }
 .nav-spacer { flex: 1; }
 
 .nav-links { display: flex; align-items: center; gap: 18px; }
@@ -301,7 +302,8 @@ section[id]:focus { outline: none; }
   border-radius: 2px;
 }
 
-@media (max-width: 940px) {
+/* Below this the three brands and the inline links no longer fit one row. */
+@media (max-width: 1119px) {
   .nav-burger { display: flex; }
   .nav-links {
     position: absolute;
@@ -329,6 +331,12 @@ section[id]:focus { outline: none; }
     border-left: 0;
     border-top: 1px solid var(--divider);
   }
+}
+
+/* Three full brands, the mode toggle and the burger do not fit a narrow
+   screen: the pages you are not on shrink to their suffix. */
+@media (max-width: 640px) {
+  .brand:not([aria-current]) .brand-word { display: none; }
 }
 
 @media (max-width: 460px) {

@@ -20,6 +20,11 @@ The M5Stack CardputerZero runs Debian, so nothing is flashed: its entry offers
 the CardputerZero App Store (share code `CMLA`) and the release's
 `camillia-cardputer-zero-<tag>_arm64.deb` in place of the Flash button.
 
+Two more pages share the bundle: `/mc/` for
+[Camillia for MeshCore](https://github.com/oumike/camillia-mc) (its flasher reads
+that repo's releases through `/mc-firmware/`) and `/cs/` for the Camillia Chat
+Server.
+
 ## Develop
 
 ```bash

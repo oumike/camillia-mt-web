@@ -95,7 +95,7 @@ export default function Footer({ mark, repo, keys = false }) {
           </p>
         )}
         <p className="footer-links">
-          <a href={`https://github.com/${repo}`} target="_blank" rel="noreferrer">Source</a>
+          <a href={`https://github.com/${repo}`} target="_blank" rel="noreferrer">GitHub</a>
           <a href={`https://github.com/${repo}/releases`} target="_blank" rel="noreferrer">Releases</a>
           <a href={`https://github.com/${repo}/blob/main/LICENSE`} target="_blank" rel="noreferrer">License</a>
         </p>

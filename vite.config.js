@@ -28,6 +28,13 @@ export default defineConfig({
         followRedirects: true,
         rewrite: (path) => path.replace(/^\/cs-firmware\//, '/oumike/camillia-chat-server/releases/download/'),
       },
+      // The MeshCore page's flasher: camillia-mc's releases.
+      '/mc-firmware/': {
+        target: 'https://github.com',
+        changeOrigin: true,
+        followRedirects: true,
+        rewrite: (path) => path.replace(/^\/mc-firmware\//, '/oumike/camillia-mc/releases/download/'),
+      },
     },
   },
 })

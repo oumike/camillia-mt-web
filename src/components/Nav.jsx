@@ -17,6 +17,12 @@ const SECTIONS = {
     { key: 'd', label: 'evices',     href: '#devices' },
     { key: 'f', label: 'lash',       href: '#flash' },
   ],
+  mc: [
+    { key: 'd', label: 'evices',     href: '#devices' },
+    { key: 's', label: 'creenshots', href: '#screenshots' },
+    { key: 't', label: 'hemes',      href: '#themes' },
+    { key: 'f', label: 'lash',       href: '#flash' },
+  ],
 }
 
 // No flasher on iOS (see platform.js), so no shortcut to it either.
@@ -29,13 +35,12 @@ if (!CAN_FLASH) {
 const REPOS = {
   mt: 'oumike/camillia-mt',
   cs: 'oumike/camillia-chat-server',
+  mc: 'oumike/camillia-mc',
 }
 
 function externalLinks(repo) {
   return [
     { label: 'Releases', href: `https://github.com/${repo}/releases` },
-    { label: 'License',  href: `https://github.com/${repo}/blob/main/LICENSE` },
-    { label: 'GitHub',   href: `https://github.com/${repo}` },
   ]
 }
 
@@ -44,6 +49,7 @@ function externalLinks(repo) {
 // page a brand scrolls back to the top instead.
 const BRANDS = [
   { page: 'mt', suffix: '/mt', path: '/' },
+  { page: 'mc', suffix: '/mc', path: '/mc/' },
   { page: 'cs', suffix: '/cs', path: '/cs/' },
 ]
 

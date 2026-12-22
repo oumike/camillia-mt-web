@@ -44,7 +44,11 @@ function Shot({ shot, style, onOpen, size }) {
   )
 }
 
-export default function Screenshots({ chatStyle, onChatStyleChange }) {
+const MT_INTRO = 'Captured from a LilyGo T-Deck running the Camillia Dark theme. The same screens render on every board, driven by keyboard, trackball, roller wheel, or touch. Chat screens come in four styles, set under Config → Chat Style.'
+
+// camillia-mt's page passes nothing but the chat style; another firmware's page
+// passes its own shots and intro, and no chat style when it has only one.
+export default function Screenshots({ chatStyle, onChatStyleChange, lead = LEAD, rest = REST, intro = MT_INTRO }) {
   const [activeShot, setActiveShot] = useState(null)
   const panelRef = useRef(null)
   const closeRef = useRef(null)
@@ -100,23 +104,20 @@ export default function Screenshots({ chatStyle, onChatStyleChange }) {
     <section id="screenshots">
       <div className="container">
         <h2>Screenshots</h2>
-        <p className="measure">
-          Captured from a LilyGo T-Deck running the Camillia Dark theme. The
-          same screens render on every board, driven by keyboard, trackball,
-          roller wheel, or touch. Chat screens come in four styles, set under
-          Config → Chat Style.
-        </p>
+        <p className="measure">{intro}</p>
 
-        <div className="shots-style">
-          <ChatStyleToggle style={chatStyle} onChange={onChatStyleChange} />
-        </div>
+        {onChatStyleChange && (
+          <div className="shots-style">
+            <ChatStyleToggle style={chatStyle} onChange={onChatStyleChange} />
+          </div>
+        )}
 
         <div className="shots-lead">
-          {LEAD.map(s => <Shot key={s.title} shot={s} style={chatStyle} onOpen={open} size="lead" />)}
+          {lead.map(s => <Shot key={s.title} shot={s} style={chatStyle} onOpen={open} size="lead" />)}
         </div>
 
         <div className="shots-rest">
-          {REST.map(s => <Shot key={s.title} shot={s} style={chatStyle} onOpen={open} size="rest" />)}
+          {rest.map(s => <Shot key={s.title} shot={s} style={chatStyle} onOpen={open} size="rest" />)}
         </div>
 
         {activeShot && (
@@ -138,7 +139,7 @@ export default function Screenshots({ chatStyle, onChatStyleChange }) {
               </button>
               <img src={shotSrc(activeShot, chatStyle)} alt={activeShot.title} width="1280" height="960" />
               <div className="shot-lightbox-caption">
-                <strong>{activeShot.chat
+                <strong>{activeShot.chat && chatStyle
                   ? `${activeShot.title} · ${CHAT_STYLES.find(s => s.id === chatStyle)?.label}`
                   : activeShot.title}</strong>
                 <span>{activeShot.caption}</span>

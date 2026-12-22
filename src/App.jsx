@@ -11,6 +11,7 @@ import Nav from './components/Nav.jsx'
 import Footer from './components/Footer.jsx'
 import AI from './components/AI.jsx'
 import CsPage from './components/CsPage.jsx'
+import McPage from './components/McPage.jsx'
 import { DEVICES } from './devices.js'
 import { MT_FIRMWARE } from './firmware.js'
 import { CAN_FLASH } from './platform.js'
@@ -18,20 +19,23 @@ import { DEFAULT_CHAT_STYLE } from './components/ChatStyleToggle.jsx'
 
 const STORAGE_KEY = 'camillia-theme'
 
-// Two pages on one bundle: <base>/cs/ is the chat server's, anything else is
-// camillia-mt's. nginx and Vite already answer every unknown path with
+// Three pages on one bundle: <base>/cs/ is the chat server's, <base>/mc/ is
+// Camillia for MeshCore's, anything else is camillia-mt's. nginx and Vite already answer every unknown path with
 // index.html, so the page is picked from the URL here rather than by a router.
 function currentPage() {
   if (typeof window === 'undefined') return 'mt'
   const base = import.meta.env.BASE_URL || '/'
   const path = window.location.pathname
   const rel = path.startsWith(base) ? path.slice(base.length) : path.replace(/^\//, '')
-  return /^cs(\/|$)/.test(rel) ? 'cs' : 'mt'
+  if (/^cs(\/|$)/.test(rel)) return 'cs'
+  if (/^mc(\/|$)/.test(rel)) return 'mc'
+  return 'mt'
 }
 
 const TITLES = {
   mt: 'Camillia for Meshtastic',
   cs: 'Camillia Chat Server',
+  mc: 'Camillia for MeshCore',
 }
 
 function loadInitial() {
@@ -72,6 +76,16 @@ export default function App() {
         <main id="main">
           <CsPage />
         </main>
+      ) : page === 'mc' ? (
+        <main id="main">
+          <McPage
+            theme={theme}
+            mode={mode}
+            modeLocked={modeLocked}
+            onModeChange={setMode}
+            onThemeChange={setTheme}
+          />
+        </main>
       ) : (
         <main id="main">
           <Hero chatStyle={chatStyle} onChatStyleChange={setChatStyle} />
@@ -98,6 +112,8 @@ export default function App() {
       )}
       {page === 'cs' ? (
         <Footer mark="Camillia Chat Server" repo="oumike/camillia-chat-server" />
+      ) : page === 'mc' ? (
+        <Footer mark="Camillia for MeshCore, GPLv3" repo="oumike/camillia-mc" />
       ) : (
         <Footer mark="Camillia for Meshtastic, GPLv3" repo="oumike/camillia-mt" keys />
       )}
