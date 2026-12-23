@@ -332,6 +332,11 @@ export default function Flasher({ product, devices, debugReport = false, customi
                 />
               )}
             </div>
+            {device.docs && (
+              <p className="browser-note">
+                {device.docs.lead} See <a href={device.docs.href}>{device.docs.label}</a>.
+              </p>
+            )}
             {linux && (
               <p className="browser-note">
                 {device.name.split(' + ')[0]} runs Linux, so nothing is flashed.
