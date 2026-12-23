@@ -87,8 +87,9 @@ export const DEVICES = [
     desc: 'SX1262 LoRa, 320×240 touch display, 48-key QWERTY, D-pad, GPS.',
     link: 'https://shop.attaky.com/',
     image: withBase('/devices/mesh-deck.jpg'),
-    // Shown under the flasher when this board is picked.
-    docs: { lead: 'Fitting a LoRa Pager or Pager 1W?', label: 'Mesh Deck LoRa modules', href: '#mesh-deck-modules' },
+    // Shown under the flasher when this board is picked; `id` names the modal
+    // it opens (Flasher.jsx DOCS).
+    docs: { lead: 'Fitting a LoRa Pager or Pager 1W?', label: 'Mesh Deck LoRa Modules', id: 'mesh-deck-modules' },
   },
   {
     env: 'm9',

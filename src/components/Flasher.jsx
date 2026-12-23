@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import 'esp-web-tools'
 import {
   releaseCatalog,
@@ -9,11 +9,15 @@ import {
 } from '../firmware.js'
 import DebugReport from './DebugReport.jsx'
 import Customize from './Customize.jsx'
+import MeshDeckModules from './MeshDeckModules.jsx'
 import { PRODUCTS } from '../customize.js'
 
 function serialSupported() {
   return typeof navigator !== 'undefined' && 'serial' in navigator
 }
+
+// Board docs a device entry can open from the flasher (devices.js `docs.id`).
+const DOCS = { 'mesh-deck-modules': MeshDeckModules }
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
@@ -30,6 +34,7 @@ export default function Flasher({ product, devices, debugReport = false, customi
   const [versionStale, setVersionStale] = useState(false)
   const [imageFailed, setImageFailed] = useState(false)
   const [flashed, setFlashed] = useState(null)
+  const [showDocs, setShowDocs] = useState(false)
   const notesPanelRef = useRef(null)
   const notesCloseRef = useRef(null)
   const notesReturnRef = useRef(null)
@@ -177,6 +182,8 @@ export default function Flasher({ product, devices, debugReport = false, customi
   function closeNotes() {
     setShowNotes(false)
   }
+
+  const closeDocs = useCallback(() => setShowDocs(false), [])
 
   useEffect(() => {
     if (!showNotes) return undefined
@@ -332,9 +339,12 @@ export default function Flasher({ product, devices, debugReport = false, customi
                 />
               )}
             </div>
-            {device.docs && (
+            {device.docs && DOCS[device.docs.id] && (
               <p className="browser-note">
-                {device.docs.lead} See <a href={device.docs.href}>{device.docs.label}</a>.
+                {device.docs.lead} See{' '}
+                <button type="button" className="link-btn" onClick={() => setShowDocs(true)}>
+                  {device.docs.label}
+                </button>.
               </p>
             )}
             {linux && (
@@ -375,6 +385,10 @@ export default function Flasher({ product, devices, debugReport = false, customi
             </div>
           )}
         </div>
+        {showDocs && device.docs && DOCS[device.docs.id] && (() => {
+          const Docs = DOCS[device.docs.id]
+          return <Docs onClose={closeDocs} />
+        })()}
         {showNotes && version && (
           <div
             className="flasher-notes-modal"

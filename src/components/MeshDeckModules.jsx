@@ -1,6 +1,10 @@
+import { useEffect, useRef } from 'react'
+
 // The Attaky Mesh Deck takes swappable LoRa modules. The firmware finds the
 // Junior or a Pager on its own; only the 1W needs telling which Pager it is.
-// Mirrors the "LoRa Module" section of docs/USE.md in camillia-mt.
+// Mirrors the "LoRa Module" section of docs/USE.md in camillia-mt. Opened from
+// the flasher when the Mesh Deck is picked; styled and keyed like the release
+// notes modal there.
 const ITEMS = [
   {
     title: 'Detected at boot',
@@ -24,21 +28,85 @@ const ITEMS = [
   },
 ]
 
-export default function MeshDeckModules() {
+const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+const TITLE = 'Mesh Deck LoRa Modules'
+
+export default function MeshDeckModules({ onClose }) {
+  const panelRef = useRef(null)
+  const closeRef = useRef(null)
+
+  useEffect(() => {
+    const returnTo = document.activeElement
+    const { overflow } = document.body.style
+    document.body.style.overflow = 'hidden'
+    closeRef.current?.focus()
+
+    const onKeyDown = e => {
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        onClose()
+        return
+      }
+      if (e.key !== 'Tab') return
+      const items = panelRef.current?.querySelectorAll(FOCUSABLE)
+      if (!items?.length) return
+      const first = items[0]
+      const last = items[items.length - 1]
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault()
+        first.focus()
+      }
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      document.body.style.overflow = overflow
+      returnTo?.focus?.()
+    }
+  }, [onClose])
+
   return (
-    <section id="mesh-deck-modules">
-      <div className="container">
-        <h2>Mesh Deck LoRa modules</h2>
-        <p className="measure">The Attaky Mesh Deck takes the LoRa Junior, LoRa Pager or LoRa Pager 1W expansion.</p>
-        <div className="feature-grid">
-          {ITEMS.map(i => (
-            <div className="feature" key={i.title}>
-              <h3>{i.title}</h3>
-              <p>{i.body}</p>
-            </div>
-          ))}
+    <div
+      className="flasher-notes-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label={TITLE}
+      onClick={onClose}
+    >
+      <div
+        className="flasher-notes-modal-panel"
+        ref={panelRef}
+        onClick={e => e.stopPropagation()}
+      >
+        <div className="flasher-notes-modal-head">
+          <strong>{TITLE}</strong>
+          <div className="flasher-notes-modal-actions">
+            <button
+              type="button"
+              ref={closeRef}
+              className="flasher-notes-modal-close"
+              onClick={onClose}
+            >
+              Close
+            </button>
+          </div>
+        </div>
+        <div className="docs-modal-body">
+          <p className="measure">The Attaky Mesh Deck takes the LoRa Junior, LoRa Pager or LoRa Pager 1W expansion.</p>
+          <div className="feature-grid">
+            {ITEMS.map(i => (
+              <div className="feature" key={i.title}>
+                <h3>{i.title}</h3>
+                <p>{i.body}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
-    </section>
+    </div>
   )
 }

@@ -1370,3 +1370,26 @@ ewt-install-dialog {
   --md-sys-color-on-error-container: var(--text-main);
   --danger-color: #e0564f;
 }
+
+/* Board docs opened from the flasher (MeshDeckModules.jsx): the release-notes
+   modal's frame with page content inside. */
+.docs-modal-body {
+  max-height: calc(80dvh - 96px);
+  overflow: auto;
+  padding: 12px 0 2px;
+  border-top: 1px solid var(--divider);
+}
+
+.docs-modal-body > p { margin-top: 0; }
+
+.link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  border-bottom: 1px solid transparent;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.link-btn:hover { border-bottom-color: currentColor; }
