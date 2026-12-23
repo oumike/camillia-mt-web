@@ -7,6 +7,7 @@ import Screenshots from './components/Screenshots.jsx'
 import ThemeRail from './components/ThemeRail.jsx'
 import Flasher from './components/Flasher.jsx'
 import Docs from './components/Docs.jsx'
+import MeshDeckModules from './components/MeshDeckModules.jsx'
 import Nav from './components/Nav.jsx'
 import Footer from './components/Footer.jsx'
 import AI from './components/AI.jsx'
@@ -107,6 +108,7 @@ export default function App() {
           />
           {CAN_FLASH && <Flasher product={MT_FIRMWARE} devices={DEVICES} debugReport customize />}
           <Docs />
+          <MeshDeckModules />
           <AI />
         </main>
       )}
