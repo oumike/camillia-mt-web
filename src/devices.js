@@ -82,7 +82,7 @@ export const DEVICES = [
   {
     env: 'mesh-deck',
     buy: { seller: 'Attaky', href: 'https://shop.attaky.com/' },
-    name: 'Attaky Mesh Deck',
+    name: 'Attaky Mesh Deck/Pager',
     chip: 'ESP32-S3',
     desc: 'SX1262 LoRa, 320×240 touch display, 48-key QWERTY, D-pad, GPS.',
     link: 'https://shop.attaky.com/',
