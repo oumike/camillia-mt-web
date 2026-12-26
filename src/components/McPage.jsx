@@ -21,8 +21,8 @@ function McHero() {
           <h1>Camillia for MeshCore</h1>
           <p className="lede">
             The Camillia interface on the MeshCore network. Channels, direct
-            messages, repeaters and rooms on a handheld with a keyboard, and it
-            still pairs with the MeshCore phone app.
+            messages, repeaters and rooms on a handheld, and it still pairs with
+            the MeshCore phone app.
           </p>
           <div className="hero-actions">
             {CAN_FLASH && <a className="btn" href="#flash">Flash from your browser</a>}
@@ -49,7 +49,7 @@ const FEATURES = [
   { title: 'MeshCore, unchanged', body: 'Talks to stock MeshCore nodes, repeaters and room servers.' },
   { title: 'Phone app companion', body: 'Pair the MeshCore app over Bluetooth or USB and use the device as its radio.' },
   { title: 'Repeats heard', body: 'See how many repeaters passed on each message you sent, and which ones.' },
-  { title: 'Repeaters and rooms', body: 'Log in, send admin commands, and post to rooms from the keyboard.' },
+  { title: 'Repeaters and rooms', body: 'Log in, send admin commands, and post to rooms from the device.' },
   { title: 'Tools', body: 'Channel utilization, signal history, and discovery of the nodes in range.' },
   { title: 'Web config', body: 'Settings, live traffic, chat and nodes in a browser, served by the device.' },
 ]
@@ -110,7 +110,7 @@ export default function McPage({ theme, mode, modeLocked, onModeChange, onThemeC
       <Devices
         devices={MC_DEVICES}
         title="Supported boards"
-        intro={`The T-Deck Plus first; the Wio Tracker L2 is next.${CAN_FLASH ? ' Pick yours in the flasher.' : ''}`}
+        intro={`Each of these has been verified on real hardware.${CAN_FLASH ? ' Pick yours in the flasher.' : ''}`}
       />
       <Screenshots
         lead={LEAD}

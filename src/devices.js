@@ -284,7 +284,8 @@ export const CS_DEVICES = [
   },
 ]
 
-// camillia-mc's RELEASE_ENVS. `env` is the release asset slug too.
+// camillia-mc's RELEASE_ENVS: the boards tested on hardware. `env` is the release
+// asset slug too.
 export const MC_DEVICES = [
   {
     ...mtInfo('tdeck'),
@@ -292,5 +293,26 @@ export const MC_DEVICES = [
     name: 'LilyGo T-Deck Plus',
     chip: 'ESP32-S3',
     desc: 'SX1262 LoRa, 2.8″ 320×240 touch display, QWERTY keyboard, trackball, GPS, microSD.',
+  },
+  {
+    ...mtInfo('wio-tracker-l2'),
+    env: 'wio-tracker-l2',
+    name: 'Seeed Wio Tracker L2',
+    chip: 'ESP32-S3',
+    desc: 'SX1262 LoRa, 320×240 touch display, GPS, audio, microSD. No keyboard: everything is done by touch.',
+  },
+  {
+    ...mtInfo('m9'),
+    env: 'm9',
+    name: 'Elecrow ThinkNode M9',
+    chip: 'ESP32-S3',
+    desc: 'LR1110 LoRa, 2.4″ 320×240 display, QWERTY keyboard with D-pad, GPS, microSD.',
+  },
+  {
+    ...mtInfo('tanmatsu'),
+    env: 'tanmatsu',
+    name: 'Nicolai Electronics Tanmatsu',
+    chip: 'ESP32-P4',
+    desc: 'SX1262 LoRa via the ESP32-C6, 3.92″ 800×480 display, full QWERTY keyboard with function keys, microSD. No touch and no Bluetooth.',
   },
 ]
