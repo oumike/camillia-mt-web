@@ -101,6 +101,16 @@ code, pre, .kbd { font-family: var(--font-mono); }
 }
 .skip-link:focus { top: 12px; }
 
+/* Read by screen readers, not shown. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* --- Type ---------------------------------------------------------------- */
 
 h1, h2, h3 {
@@ -1234,6 +1244,54 @@ section[id]:focus { outline: none; }
   line-height: 1.12;
   color: var(--accent);
 }
+
+/* --- Keyboard shortcuts --------------------------------------------------- */
+
+.keys { margin-top: 64px; scroll-margin-top: calc(var(--nav-h) + 16px); }
+.keys > h3 { margin-top: 40px; color: var(--text-main); }
+
+.keys-shared {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 32px 48px;
+  align-items: start;
+  margin-top: 28px;
+}
+
+.keys-table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+.keys-table caption {
+  padding-bottom: 10px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-main);
+}
+.keys-table th,
+.keys-table td {
+  padding: 8px 0;
+  border-top: 1px solid var(--divider);
+  text-align: left;
+  vertical-align: top;
+}
+.keys-table th {
+  width: 42%;
+  padding-right: 16px;
+  font-weight: 400;
+  color: var(--text-main);
+}
+.keys-table td { color: var(--text-dim); }
+.keys-alt { white-space: nowrap; }
+
+.keys-boards { max-width: 760px; margin: 20px 0 28px; }
+.keys-boards details { border-top: 1px solid var(--divider); }
+.keys-boards details:last-child { border-bottom: 1px solid var(--divider); }
+.keys-boards summary {
+  padding: 14px 0;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-main);
+}
+.keys-boards details > p { padding: 12px 0 20px; font-size: 0.94rem; }
+.keys-boards details > table:last-child { margin-bottom: 20px; }
 
 /* --- Footer -------------------------------------------------------------- */
 
