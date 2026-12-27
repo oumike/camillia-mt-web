@@ -1281,6 +1281,18 @@ section[id]:focus { outline: none; }
 .keys-table td { color: var(--text-dim); }
 .keys-alt { white-space: nowrap; }
 
+/* On a black keycap in both modes, as printed: the yellow vanishes on white. */
+.key-shape {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  margin-left: 8px;
+  padding: 3px;
+  border-radius: 5px;
+  background: #16161a;
+  vertical-align: middle;
+}
+
 .keys-boards { max-width: 760px; margin: 20px 0 28px; }
 .keys-boards details { border-top: 1px solid var(--divider); }
 .keys-boards details:last-child { border-bottom: 1px solid var(--divider); }
