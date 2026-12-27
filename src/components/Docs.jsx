@@ -13,7 +13,8 @@ export const MT_STEPS = [
   },
 ]
 
-export default function Docs({ steps = MT_STEPS, title = 'First-time setup' }) {
+// `children` goes under the steps, inside the same section.
+export default function Docs({ steps = MT_STEPS, title = 'First-time setup', children }) {
   return (
     <section id="docs" className="band">
       <div className="container">
@@ -29,6 +30,7 @@ export default function Docs({ steps = MT_STEPS, title = 'First-time setup' }) {
             </li>
           ))}
         </ol>
+        {children}
       </div>
     </section>
   )
