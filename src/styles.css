@@ -260,7 +260,7 @@ section[id]:focus { outline: none; }
   height: var(--nav-top-h);
 }
 .nav-top-inner > :last-child { justify-self: end; }
-.nav-sub { border-top: 1px solid var(--divider); }
+.nav-sub { border-top: 1px solid var(--divider-hi); }
 .nav-sub-inner { height: var(--nav-sub-h); }
 
 .brand {
