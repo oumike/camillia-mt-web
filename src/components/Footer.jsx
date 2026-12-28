@@ -69,31 +69,11 @@ function BuyMeACoffee() {
   )
 }
 
-// The chat view's real shortcut row, verbatim from src/ui/29_chat_view.inc
-// (`s_chatShortcutText`). Split so the bracketed key can take the accent color.
-const KEY_LEGEND = [
-  { key: 'C', before: '(', after: ')FG' },
-  { key: 'h', before: 'C(', after: ')an' },
-  { key: 'D', before: '(', after: ')M' },
-  { key: 'N', before: '(', after: ')odes' },
-  { key: 'l', before: 'Too(', after: ')s' },
-  { key: 'A', before: '(', after: ')ct' },
-]
-
-// `keys` is camillia-mt's on-screen legend; the chat server has no keyboard
-// UI to quote, so its page leaves the row out.
-export default function Footer({ mark, repo, keys = false }) {
+export default function Footer({ mark, repo }) {
   return (
     <footer>
       <div className="container footer-inner">
         <p className="footer-mark">{mark}</p>
-        {keys && (
-          <p className="footer-keys" aria-hidden="true">
-            {KEY_LEGEND.map(k => (
-              <span key={k.key}>{k.before}<b>{k.key}</b>{k.after}</span>
-            ))}
-          </p>
-        )}
         <p className="footer-links">
           <a href={`https://github.com/${repo}`} target="_blank" rel="noreferrer">GitHub</a>
           <a href={`https://github.com/${repo}/releases`} target="_blank" rel="noreferrer">Releases</a>

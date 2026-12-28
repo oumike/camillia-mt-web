@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { withBase } from '../basePath'
 import ModeToggle from './ModeToggle.jsx'
 import { CAN_FLASH } from '../platform.js'
@@ -44,13 +44,13 @@ function externalLinks(repo) {
   ]
 }
 
-// One brand per firmware, each a plain link to its page (a full load: the two
+// One tab per product, each a plain link to its page (a full load: the two
 // pages share nothing but the theme, which lives in localStorage). On its own
 // page a brand scrolls back to the top instead.
 const BRANDS = [
-  { page: 'mt', suffix: '/mt', path: '/' },
-  { page: 'mc', suffix: '/mc', path: '/mc/' },
-  { page: 'cs', suffix: '/cs', path: '/cs/' },
+  { page: 'mt', lead: 'Camillia for ', name: 'Meshtastic', path: '/' },
+  { page: 'mc', lead: 'Camillia for ', name: 'MeshCore', path: '/mc/' },
+  { page: 'cs', lead: 'Camillia ', name: 'Chat Server', path: '/cs/' },
 ]
 
 function isTypingTarget(el) {
@@ -60,7 +60,6 @@ function isTypingTarget(el) {
 }
 
 export default function Nav({ page, mode, modeLocked, onModeChange }) {
-  const [open, setOpen] = useState(false)
   const links = SECTIONS[page]
   const external = externalLinks(REPOS[page])
 
@@ -74,7 +73,6 @@ export default function Nav({ page, mode, modeLocked, onModeChange }) {
       const target = document.querySelector(hit.href)
       if (!target) return
       e.preventDefault()
-      setOpen(false)
       target.scrollIntoView({ behavior: 'smooth', block: 'start' })
       target.setAttribute('tabindex', '-1')
       target.focus({ preventScroll: true })
@@ -85,29 +83,31 @@ export default function Nav({ page, mode, modeLocked, onModeChange }) {
 
   return (
     <header className="nav">
-      <div className="nav-inner">
-        <img className="brand-mark" src={withBase('/favicon.svg')} alt="" width="28" height="28" />
-        <div className="brands">
-          {BRANDS.map(b => (
-            <a
-              key={b.page}
-              href={b.page === page ? '#top' : withBase(b.path)}
-              className="brand"
-              aria-current={b.page === page ? 'page' : undefined}
-            >
-              <span><span className="brand-word">Camillia</span><span className="brand-dim">{b.suffix}</span></span>
-            </a>
-          ))}
+      <div className="nav-top">
+        <div className="nav-inner nav-top-inner">
+          <img className="brand-mark" src={withBase('/favicon.svg')} alt="" width="28" height="28" />
+          <nav className="brands" aria-label="Products">
+            {BRANDS.map(b => (
+              <a
+                key={b.page}
+                href={b.page === page ? '#top' : withBase(b.path)}
+                className="brand"
+                aria-current={b.page === page ? 'page' : undefined}
+              >
+                <span className="brand-lead">{b.lead}</span>{b.name}
+              </a>
+            ))}
+          </nav>
+          <ModeToggle mode={mode} locked={modeLocked} onChange={onModeChange} size="sm" />
         </div>
+      </div>
 
-        <div className="nav-spacer" />
-
-        <nav className={open ? 'nav-links nav-links-open' : 'nav-links'}
-             aria-label="Sections">
+      <nav className="nav-sub" aria-label="Sections">
+        <div className="nav-inner nav-sub-inner">
           <ul role="list">
             {links.map(l => (
               <li key={l.key}>
-                <a href={l.href} onClick={() => setOpen(false)}>
+                <a href={l.href}>
                   (<b>{l.key.toUpperCase()}</b>){l.label}
                 </a>
               </li>
@@ -120,20 +120,8 @@ export default function Nav({ page, mode, modeLocked, onModeChange }) {
               </li>
             ))}
           </ul>
-        </nav>
-
-        <ModeToggle mode={mode} locked={modeLocked} onChange={onModeChange} size="sm" />
-
-        <button
-          type="button"
-          className="nav-burger"
-          aria-expanded={open}
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          onClick={() => setOpen(v => !v)}
-        >
-          <span /><span /><span />
-        </button>
-      </div>
+        </div>
+      </nav>
     </header>
   )
 }

@@ -182,6 +182,19 @@ function mtInfo(env) {
 // a bench build and is never released.
 export const CS_DEVICES = [
   {
+    // Linux launcher app, not a flashed image: the release asset is an arm64
+    // .deb and the CardputerZero App Store carries it too.
+    env: 'cardputer-zero',
+    buy: { seller: 'M5Stack', href: 'https://shop.m5stack.com/pages/m5-cardputerzero' },
+    name: 'M5Stack CardputerZero + Cap LoRa-1262',
+    chip: 'Linux',
+    desc: 'Raspberry Pi CM0 running Debian, with the Cap LoRa-1262 (SX1262). The server is an app in its launcher; the keypad turns the status pages and the web config listens on port 18766.',
+    link: 'https://shop.m5stack.com/pages/m5-cardputerzero',
+    image: withBase('/devices/cardputer-zero.png'),
+    linux: true,
+    store: { name: 'CardputerZero App Store', shareCode: 'CMCS' },
+  },
+  {
     env: 'heltec-v4',
     buy: { seller: 'Rokland', href: 'https://store.rokland.com/products/heltec-wifi-lora-32v4-esp32s3-sx1262-lora-node-meshtastic-lorawan' },
     name: 'Heltec WiFi LoRa 32 V4',

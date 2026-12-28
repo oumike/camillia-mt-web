@@ -54,7 +54,15 @@ function CsHero() {
 const FEATURES = [
   {
     title: 'Radio and MQTT',
-    body: 'The server sits on the same region, preset, and frequency slot as the mesh it serves, so it hears what your nodes hear and stock Meshtastic nodes relay its replies. MQTT can feed it too, receive only: it never publishes.',
+    body: 'The server sits on the same region, preset, and frequency slot as the mesh it serves, so it hears what your nodes hear and stock Meshtastic nodes relay its replies. MQTT can feed it too; on its own that is receive only, and the server publishes nothing.',
+  },
+  {
+    title: 'MQTT bridge',
+    body: 'Switch it on and the server also links its mesh to the broker it already uses, like a Meshtastic node with MQTT uplink and downlink. LoRa traffic goes up still encrypted, broker packets go out on the air with a hop limit and an airtime cap, and duplicates are skipped. Discovery and Global are never bridged.',
+  },
+  {
+    title: 'Global monitoring',
+    body: 'Camillia-MT’s internet Global channel can be kept too. The server listens over its home Wi-Fi and stores the text in a history of its own, apart from your channels. It only listens: it never sends to Global, and it does not serve Global history over LoRa. On by default.',
   },
   {
     title: 'Message storage',
@@ -74,7 +82,35 @@ const FEATURES = [
   },
   {
     title: 'Browser setup',
-    body: 'The server hosts its own Wi-Fi access point and config page: radio, channels, pacing, MQTT, live status, and a stored-message viewer per channel. Back the whole config up to YAML and restore it.',
+    body: 'The server hosts its own Wi-Fi access point and config page: radio, channels, pacing, MQTT, live status, and a stored-message viewer per channel that shows the sender’s name when it is known. Once home Wi-Fi is joined the access point turns off, and it comes back if the network stays down for 30 seconds.',
+  },
+  {
+    title: 'Community presets',
+    body: 'Pick your local mesh (ChiMesh, MichMesh, Freq51 and about 40 more) and the server takes the region, preset, slot, channels and the community’s MQTT broker. It shows what will change, and the community’s notes, before it applies anything. Presets the board’s radio cannot run are greyed out.',
+  },
+  {
+    title: 'Catch-up requests',
+    body: 'The System Monitor’s Requests card lists each catch-up in progress, then the last 50, with a wheel that fills as each channel completes and the reason one stopped early. Cancel one, or all of them, and the node is told to stop asking.',
+  },
+  {
+    title: 'Backup and export',
+    body: 'Back up every setting, channel keys included, to one YAML file and restore it. The Backup tab also exports every node the server has heard a name or public key from as JSON.',
+  },
+  {
+    title: 'Direct-message commands',
+    body: 'Message the server on any of its channels, or by encrypted DM, and it answers. “help” lists the commands and “status” reports uptime, battery, MQTT, airtime and the messages stored per channel.',
+  },
+  {
+    title: 'Announce and discovery',
+    body: 'Send announcement in the config page broadcasts the server to searching nodes without waiting for their next search. Replies to a broadcast search wait a random moment so servers do not answer on top of each other.',
+  },
+  {
+    title: 'Signed updates',
+    body: 'The Firmware tab checks for new stable releases 20 seconds after joining Wi-Fi and then daily, and can install them on its own. Every image carries a signature the device verifies before it switches over.',
+  },
+  {
+    title: 'CardputerZero',
+    body: 'On the M5Stack CardputerZero the server is a launcher app rather than a flashed image. Install it from the CardputerZero App Store or from the release .deb; hold Esc for three seconds to quit.',
   },
 ]
 
@@ -119,7 +155,7 @@ export default function CsPage() {
       <Devices
         devices={CS_DEVICES}
         title="Supported boards"
-        intro={`Every board Camillia-MT supports can run the server except the two Cardputers: the ADV has no PSRAM for the message store, and the CardputerZero runs Linux. The Heltec V4 gets two builds: the expansion kit takes over the pins the OLED uses, so it is a separate build rather than a setting. Screens of 320×240 and larger show the same health, message feed and activity pages, scaled up; the T-Deck Pro's e-paper shows a plain status page.${CAN_FLASH ? ' Pick yours in the flasher.' : ''}`}
+        intro={`Every board Camillia-MT supports can run the server except the Cardputer-Adv, which has no PSRAM for the message store. The CardputerZero runs it as a Linux app, installed from its app store or a .deb instead of flashed. The Heltec V4 gets two builds: the expansion kit takes over the pins the OLED uses, so it is a separate build rather than a setting. Screens of 320×240 and larger show the same health, message feed and activity pages, scaled up; the T-Deck Pro's e-paper shows a plain status page.${CAN_FLASH ? ' Pick yours in the flasher.' : ''}`}
       />
       {CAN_FLASH && <Flasher product={CS_FIRMWARE} devices={CS_DEVICES} customize="cs" />}
       <Docs steps={STEPS} title="First-time setup" />

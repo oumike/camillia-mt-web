@@ -68,7 +68,9 @@ export const CS_FIRMWARE = {
   name: 'Camillia Chat Server',
   repo: 'oumike/camillia-chat-server',
   proxyBase: withBase('/cs-firmware'),
-  assetName: (env, version) => `camillia-chat-server-${env}-${version}.bin`,
+  assetName: (env, version) => env === 'cardputer-zero'
+    ? `camillia-chat-server-${env}-${version}_arm64.deb`
+    : `camillia-chat-server-${env}-${version}.bin`,
   fallbackVersion: null,
 }
 

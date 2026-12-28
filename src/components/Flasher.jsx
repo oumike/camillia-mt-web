@@ -350,7 +350,7 @@ export default function Flasher({ product, devices, debugReport = false, customi
             {linux && (
               <p className="browser-note">
                 {device.name.split(' + ')[0]} runs Linux, so nothing is flashed.
-                {device.store && <> Install Camillia from the {device.store.name}: search for
+                {device.store && <> Install {product.name} from the {device.store.name}: search for
                   it, or enter share code <span className="kbd">{device.store.shareCode}</span>.</>}
                 {version && <>
                   {' '}Or copy the .deb to the device and run{' '}

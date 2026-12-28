@@ -118,7 +118,7 @@ export default function App() {
       ) : page === 'mc' ? (
         <Footer mark="Camillia for MeshCore, GPLv3" repo="oumike/camillia-mc" />
       ) : (
-        <Footer mark="Camillia for Meshtastic, GPLv3" repo="oumike/camillia-mt" keys />
+        <Footer mark="Camillia for Meshtastic, GPLv3" repo="oumike/camillia-mt" />
       )}
     </>
   )
