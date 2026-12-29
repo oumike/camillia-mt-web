@@ -83,7 +83,7 @@ const REST = [
   { src: shot('dm'),        title: 'Direct messages', caption: 'One-to-one, delivered and acknowledged end to end.' },
   { src: shot('compose'),   title: 'Compose',      caption: 'Enter sends. Emoji and symbols one key away.' },
   { src: shot('repeats'),   title: 'Repeats heard', caption: 'Which repeaters carried your message.' },
-  { src: shot('tools'),     title: 'Tools',        caption: 'Channel util, Signal and Discovery.' },
+  { src: shot('tools'),     title: 'Tools',        caption: 'Channel use, Signal, Discovery and Live.' },
   { src: shot('settings'),  title: 'Settings',     caption: 'Radio, identity, Bluetooth, Wi-Fi and display.' },
 ]
 
