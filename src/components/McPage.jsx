@@ -83,7 +83,7 @@ const REST = [
   { src: shot('dm'),        title: 'Direct messages', caption: 'One-to-one, delivered and acknowledged end to end.' },
   { src: shot('compose'),   title: 'Compose',      caption: 'Enter sends. Emoji and symbols one key away.' },
   { src: shot('repeats'),   title: 'Repeats heard', caption: 'Which repeaters carried your message.' },
-  { src: shot('tools'),     title: 'Tools',        caption: 'Channel util, Signal and Discovery.' },
+  { src: shot('tools'),     title: 'Tools',        caption: 'Channel use, Signal, Discovery and Live.' },
   { src: shot('settings'),  title: 'Settings',     caption: 'Radio, identity, Bluetooth, Wi-Fi and display.' },
 ]
 
@@ -101,6 +101,30 @@ const STEPS = [
     body: <>Press <span className="kbd">Advert</span> on the home screen so nodes nearby add you.</>,
   },
 ]
+
+const WADAMESH = 'https://github.com/ALLFATHER-BV/wadamesh'
+
+function McThanks() {
+  return (
+    <section id="thanks">
+      <div className="container">
+        <h2>A big thank you to wadamesh</h2>
+        <div className="measure">
+          <p>
+            Thank you to the{' '}
+            <a href={WADAMESH} target="_blank" rel="noreferrer">wadamesh</a>{' '}
+            project, the touchscreen firmware for MeshCore, and to everyone who
+            works on it. wadamesh showed the way: much of Camillia’s MeshCore
+            and radio support builds on its open source work.
+          </p>
+          <p>
+            <a className="btn" href={WADAMESH} target="_blank" rel="noreferrer">Visit wadamesh on GitHub</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  )
+}
 
 export default function McPage({ theme, mode, modeLocked, onModeChange, onThemeChange }) {
   return (
@@ -127,6 +151,7 @@ export default function McPage({ theme, mode, modeLocked, onModeChange, onThemeC
       />
       {CAN_FLASH && <Flasher product={MC_FIRMWARE} devices={MC_DEVICES} />}
       <Docs steps={STEPS} title="First steps" />
+      <McThanks />
     </>
   )
 }

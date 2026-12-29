@@ -260,7 +260,8 @@ browser shows the same colors the device draws.
 
 The favicon is a faithful SVG port of `drawCamelliaMark()` from
 [`src/ui/25_webcfg_time_touch.inc`](https://github.com/oumike/camillia-mt/blob/main/src/ui/25_webcfg_time_touch.inc)
-(petal counts, orbit radii, and colors all preserved).
+(petal counts, orbit radii, and colors all preserved). `favicon-mc.svg` is the
+same flower in light blue, for the MeshCore page, as camillia-mc draws it.
 
 ## Layout
 
@@ -273,6 +274,7 @@ src/
   components/        Hero, Features, Devices, ThemePicker, Flasher, Docs, …
 public/
   favicon.svg        camellia mark from the firmware splash
+  favicon-mc.svg     the light blue one, for the MeshCore page
 Dockerfile             node build → nginx serve
 nginx.conf             SPA fallback, asset caching, firmware proxies
 docker-compose.yml     server: pull the published image

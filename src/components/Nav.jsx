@@ -85,7 +85,7 @@ export default function Nav({ page, mode, modeLocked, onModeChange }) {
     <header className="nav">
       <div className="nav-top">
         <div className="nav-inner nav-top-inner">
-          <img className="brand-mark" src={withBase('/favicon.svg')} alt="" width="28" height="28" />
+          <img className="brand-mark" src={withBase(page === 'mc' ? '/favicon-mc.svg' : '/favicon.svg')} alt="" width="28" height="28" />
           <nav className="brands" aria-label="Products">
             {BRANDS.map(b => (
               <a
