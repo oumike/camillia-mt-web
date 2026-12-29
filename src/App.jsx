@@ -15,6 +15,7 @@ import CsPage from './components/CsPage.jsx'
 import McPage from './components/McPage.jsx'
 import { DEVICES } from './devices.js'
 import { MT_FIRMWARE } from './firmware.js'
+import { withBase } from './basePath'
 import { CAN_FLASH } from './platform.js'
 import { DEFAULT_CHAT_STYLE } from './components/ChatStyleToggle.jsx'
 
@@ -56,7 +57,13 @@ export default function App() {
   const [page] = useState(currentPage)
   const [chatStyle, setChatStyle] = useState(DEFAULT_CHAT_STYLE)
 
-  useEffect(() => { document.title = TITLES[page] }, [page])
+  useEffect(() => {
+    document.title = TITLES[page]
+    // The MeshCore firmware's flower is light blue; the others share the pink one.
+    if (page === 'mc') {
+      document.querySelector('link[rel="icon"]')?.setAttribute('href', withBase('/favicon-mc.svg'))
+    }
+  }, [page])
 
   useEffect(() => {
     applyTheme(document.documentElement, theme.id, theme.mode)
