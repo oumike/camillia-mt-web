@@ -329,6 +329,13 @@ export const MC_DEVICES = [
     desc: 'SX1262 LoRa (stock module, LoRa Pager or Pager 1W), 2.4″ 320×240 touch display, optional keyboard, D-pad, GPS. microSD, buzzer and vibration with a LoRa Pager.',
   },
   {
+    ...mtInfo('tdeck-pro'),
+    env: 'tdeck-pro',
+    name: 'LilyGo T-Deck Pro',
+    chip: 'ESP32-S3',
+    desc: 'SX1262 LoRa, 3.1″ 240×320 black-and-white e-paper with touch, QWERTY keyboard, GPS, microSD.',
+  },
+  {
     ...mtInfo('tanmatsu'),
     env: 'tanmatsu',
     name: 'Nicolai Electronics Tanmatsu',
