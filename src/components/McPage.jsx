@@ -134,7 +134,7 @@ export default function McPage({ theme, mode, modeLocked, onModeChange, onThemeC
       <Devices
         devices={MC_DEVICES}
         title="Supported boards"
-        intro={`Each of these has been verified on real hardware.${CAN_FLASH ? ' Pick yours in the flasher.' : ''}`}
+        intro={`Each of these has been verified on real hardware, unless it says otherwise.${CAN_FLASH ? ' Pick yours in the flasher.' : ''}`}
       />
       <Screenshots
         lead={LEAD}
