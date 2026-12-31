@@ -297,7 +297,7 @@ export const CS_DEVICES = [
   },
 ]
 
-// camillia-mc's RELEASE_ENVS: the boards tested on hardware. `env` is the release
+// camillia-mc's RELEASE_ENVS, tested on hardware unless `desc` says not. `env` is the release
 // asset slug too.
 export const MC_DEVICES = [
   {
@@ -327,6 +327,27 @@ export const MC_DEVICES = [
     name: 'Attaky Mesh Deck/Pager',
     chip: 'ESP32-S3',
     desc: 'SX1262 LoRa (stock module, LoRa Pager or Pager 1W), 2.4″ 320×240 touch display, optional keyboard, D-pad, GPS. microSD, buzzer and vibration with a LoRa Pager.',
+  },
+  {
+    ...mtInfo('tdeck-pro'),
+    env: 'tdeck-pro',
+    name: 'LilyGo T-Deck Pro',
+    chip: 'ESP32-S3',
+    desc: 'SX1262 LoRa, 3.1″ 240×320 black-and-white e-paper with touch, QWERTY keyboard, GPS, microSD.',
+  },
+  {
+    ...mtInfo('p4-amoled-sx1262'),
+    env: 'p4-amoled-sx1262',
+    name: 'LilyGo T-Display P4 AMOLED + SX1262',
+    chip: 'ESP32-P4',
+    desc: 'SX1262 LoRa with a switchable internal or external antenna, 4.1″ AMOLED touch screen, optional clip-on keyboard, GPS, microSD.',
+  },
+  {
+    ...mtInfo('p4-amoled-lr2021'),
+    env: 'p4-amoled-lr2021',
+    name: 'LilyGo T-Display P4 AMOLED + LR2021',
+    chip: 'ESP32-P4',
+    desc: 'LR2021 LoRa with a switchable internal or external antenna, 4.1″ AMOLED touch screen, optional clip-on keyboard, GPS, microSD. Not tested on hardware yet.',
   },
   {
     ...mtInfo('tanmatsu'),
